@@ -6,7 +6,19 @@
 | [A/E]_TRUE | expression | | expression is true |
 | [A/E]_FALSE | expression | | expression is false |
 ## How to use
-Функции можно использовать только в теле TEST(). Для этого достаточно лишь написать названия
+Функции можно использовать только в теле TEST()
+```c
+TEST(my_test)
+{
+    EXPECT_TRUE(342);
+    EXPECT_FALSE(0);
+    EXPECT_FALSE(423);
+    ASSERT_TRUE(0);
+    EXPECT_EQ(-1llu, 1, llu,);
+    EXPECT_EQ(1, 3);
+    ASSERT_EQ(2, 42);
+}
+```
 ## Different between ASSERT and EXPECT
 Разница между ASSERT и EXPECT макросами заключается лишь в их поведении при ошибочном результате. EXPECT в случае ошибочного результата выводит сообщение об ошибке и продолжает выполнение теста, ASSERT же после вывода сообщения об ошибке завершает выполнение текущего теста 
 |        | SUCCESS | FAILED |
