@@ -3,8 +3,8 @@
 |  Macros  | Arguments | Optional types | Success when |
 | :------: | :-------: | :------------: | :---------------: |
 | EQ | expression, expected value | [A/E], type_specification | expression and expected value is equal |
-| TRUE | expression | | expression is true |
-| FALSE | expression | | expression is false |
+| IS_TRUE | expression | [A/E], type_specification | expression is true |
+| IS_FALSE | expression | [A/E], type_specification | expression is false |
 ## How to use
 Функции можно использовать только в теле TEST()
 ```c
@@ -26,7 +26,7 @@ TEST(my_test)
 | ASSERT | no effect | show error message and exit from test |
 | EXPECT | no effect | show error message |
 
-## Type specification (EQ)
+## Type specification
 Для корректоного вывода в случае ошибки иногда требуется указывать тип сравниваемых значений, например при сравнении двух *long long*. По дефолту при выводе ошибки используется стандартный *int*. Синтаксис совпадает со стандартными спецификаторами printf
 * Указывать необходимо параметр без ковычек (")
 * **При указании некоректного типа данных поведение не определено**
