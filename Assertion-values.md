@@ -2,21 +2,21 @@
 [A/E] = ASSERT or EXPECT
 |  Macros  | Arguments | Optional types | Success when |
 | :------: | :-------: | :------------: | :---------------: |
-| [A/E]_EQ | expression, expected value | type specification | expression and expected value is equal |
-| [A/E]_TRUE | expression | | expression is true |
-| [A/E]_FALSE | expression | | expression is false |
+| EQ | expression, expected value | [A/E], type_specification | expression and expected value is equal |
+| TRUE | expression | | expression is true |
+| FALSE | expression | | expression is false |
 ## How to use
 Функции можно использовать только в теле TEST()
 ```c
 TEST(my_test)
 {
-    EXPECT_TRUE(342);
-    EXPECT_FALSE(0);
-    EXPECT_FALSE(423);
-    ASSERT_TRUE(0);
-    EXPECT_EQ(-1llu, 1, llu,);
-    EXPECT_EQ(1, 3);
-    ASSERT_EQ(2, 42);
+    IS_TRUE(342);
+    IS_FALSE(0);
+    IS_FALSE(423, EXPECT);
+    IS_TRUE(0);
+    EQ(-1llu, 1, EXPECT, "llu");
+    EQ(1, 3, ASSERT);
+    EQ(2, 42);
 }
 ```
 ## Different between ASSERT and EXPECT
@@ -26,11 +26,10 @@ TEST(my_test)
 | ASSERT | no effect | show error message and exit from test |
 | EXPECT | no effect | show error message |
 
-## Type specification (_EQ)
+## Type specification (EQ)
 Для корректоного вывода в случае ошибки иногда требуется указывать тип сравниваемых значений, например при сравнении двух *long long*. По дефолту при выводе ошибки используется стандартный *int*. Синтаксис совпадает со стандартными спецификаторами printf
 * Указывать необходимо параметр без ковычек (")
 * **При указании некоректного типа данных поведение не определено**
-* **После указания типа обязательно нужно добавить ',' как в примере ниже:** ~~надеюсь это временный костыль, от которого я в ближайшее время избавлюсь~~
 ```c
-EXPECT_EQ(-1llu, 1llu, llu,)
+EQ(-1llu, 1llu, [A/E], "llu")
 ```
