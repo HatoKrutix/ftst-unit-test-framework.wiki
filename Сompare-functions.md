@@ -3,10 +3,10 @@
 | :------: | :-------: | :------------: | :---------------: |
 | EQ | **expression, expected value** | **[A/E]\*, type_specification** | values is equal |
 | NE | *same as above* | *same as above* | values is not equal |
-| LESS | *same as above* | *same as above* | expression value less then expected value |
-| LESSEQ | *same as above* | *same as above* | expression value less or equal then expected value |
-| MORE | *same as above* | *same as above* | expression value more then expected value |
-| MOREEQ | *same as above* | *same as above* | expression value more or equal then expected value |
+| LESS | *same as above* | *same as above* | expression less then expected |
+| LESSEQ | *same as above* | *same as above* | expression less or equal then expected |
+| MORE | *same as above* | *same as above* | expression more then expected |
+| MOREEQ | *same as above* | *same as above* | expression more or equal then expected |
 | STR_EQ | **first string, second string** | **[A/E]\*** | strings are the same |
 | STR_[]\*\* | *same as above* | *save as above* | \*\* |
 | IS_TRUE | **expression** | **[A/E], type_specification** | expression is true |
